@@ -379,6 +379,20 @@ describe('cookieConsentCore', () => {
     expect(isDetailsExpanded()).toBeFalsy();
   });
 
+  it.each(['black', 'coat'])('should apply the %s theme to all cookie consent buttons', async (theme) => {
+    instance = await CookieConsentCore.create(siteSettingsObj, { ...options, theme });
+    await waitForRoot();
+
+    const root = getRootElement();
+    const buttons = getShadowRoot()?.querySelectorAll<HTMLButtonElement>('.hds-button');
+
+    expect(root.classList.contains(`hds-theme--${theme}`)).toBe(true);
+    expect(buttons?.length).toBeGreaterThan(0);
+    buttons?.forEach((button) => {
+      expect(button.classList.contains(`hds-button--theme-${theme}`)).toBe(true);
+    });
+  });
+
   it('should change on button click', async () => {
     instance = await CookieConsentCore.create(urls.siteSettingsJsonUrl, options);
     await waitForRoot();

@@ -58,6 +58,10 @@ function getLangAttributes(translated) {
   return translated.fallback ? `lang="${translated.lang}" dir="${translated.dir}"` : '';
 }
 
+function getButtonThemeClass(theme) {
+  return theme === 'coat' || theme === 'black' ? ` hds-button--theme-${theme}` : '';
+}
+
 /**
  * Generates the HTML for the aria-live region.
  * @param {boolean} isNotificationContainer - Is the element for notification container or aria-live-container.
@@ -166,7 +170,7 @@ export function getCookieBannerHtml(
 
       <button
         type="button"
-        class="hds-cc__accordion-button ${CONSTANTS.accordionButtonDetailsClass} hds-button hds-button--small hds-button--supplementary"
+        class="hds-cc__accordion-button ${CONSTANTS.accordionButtonDetailsClass} hds-button hds-button--small hds-button--supplementary${getButtonThemeClass(theme)}"
         aria-controls="hds-cc-form"
         aria-expanded="false"
         aria-live="polite">
@@ -187,13 +191,13 @@ export function getCookieBannerHtml(
       </form>
       ${optionalAriaLiveElement}
       <div class="hds-cc__buttons">
-        <button type="submit" class="hds-button hds-button--secondary hds-cc__selected-cookies-button" data-approved="selected">
+        <button type="submit" class="hds-button hds-button--secondary${getButtonThemeClass(theme)} hds-cc__selected-cookies-button" data-approved="selected">
         <span class="hds-button__label" ${getLangAttributes(translated.approveRequiredAndSelectedConsents)}>${translated.approveRequiredAndSelectedConsents.value}</span>
         </button>
-        <button type="submit" class="hds-button hds-button--secondary hds-cc__all-cookies-button" data-approved="all">
+        <button type="submit" class="hds-button hds-button--secondary${getButtonThemeClass(theme)} hds-cc__all-cookies-button" data-approved="all">
           <span class="hds-button__label" ${getLangAttributes(translated.approveAllConsents)}>${translated.approveAllConsents.value}</span>
         </button>
-        <button type="submit" class="hds-button hds-button--secondary hds-cc__required-cookies-button" data-approved="required">
+        <button type="submit" class="hds-button hds-button--secondary${getButtonThemeClass(theme)} hds-cc__required-cookies-button" data-approved="required">
           <span class="hds-button__label" ${getLangAttributes(translated.approveOnlyRequiredConsents)}>${translated.approveOnlyRequiredConsents.value}</span>
         </button>
       </div>
@@ -245,6 +249,7 @@ export function formatTimestamp(timestamp, groupId, translations, lang, directio
  * @param {boolean} groupRequired - Indicates if the group is required.
  * @param {boolean} isAccepted - Indicates if the group is accepted.
  * @param {Object} timestamp - Contains the date and time for category acceptance.
+ * @param {string} theme - The theme for the group buttons.
  * @return {string} The generated HTML for the cookie group.
  */
 export function getGroupHtml(
@@ -258,6 +263,7 @@ export function getGroupHtml(
   groupRequired,
   isAccepted,
   timestamp,
+  theme = 'bus',
 ) {
   const required = groupRequired ? ' checked disabled' : '';
   const accepted = isAccepted ? 'checked' : '';
@@ -312,7 +318,7 @@ export function getGroupHtml(
 
               <button
                 type="button"
-                class="hds-cc__accordion-button hds-cc__accordion-button--group-details hds-button hds-button--small hds-button--supplementary"
+                class="hds-cc__accordion-button hds-cc__accordion-button--group-details hds-button hds-button--small hds-button--supplementary${getButtonThemeClass(theme)}"
                 aria-controls="hds-cc-group-details-${groupId}"
                 aria-expanded="false"
                 aria-live="polite">
